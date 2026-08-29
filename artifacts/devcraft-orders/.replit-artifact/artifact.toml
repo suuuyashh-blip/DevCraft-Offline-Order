@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "DevCraft Orders"
+description = "An offline-first order workspace for single-operator businesses. Parse messy customer messages into structured jobs, track due dates and payments, and surface sync conflicts without losing work."
+version = "1.0.0"
+id = "artifacts/devcraft-orders"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21495
+
+[services.development]
+run = "pnpm --filter @workspace/devcraft-orders run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/devcraft-orders", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/devcraft-orders/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21495"
+BASE_PATH = "/"

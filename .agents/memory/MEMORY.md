@@ -1,0 +1,1 @@
+- [Offline-first product boundary](offline-first-product-boundary.md) — keep the critical order workflow local and network-independent; treat sync as a surfaced, deterministic reconciliation layer.
